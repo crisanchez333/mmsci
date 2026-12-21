@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSI PRO B850-S EVO WIFI · Modelo 3D Interactivo (Offline)</title>
+  <style>
+    :root {
+      --bg-main: #020617;
+      --bg-card: rgba(15, 23, 42, 0.92);
+      --bg-card-solid: #0f172a;
+      --border: rgba(51, 65, 85, 0.85);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #22d3ee;
+      --cyan-dark: #06b6d4;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #0f172a 0%, #020617 65%, #000000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 span { color: var(--cyan); }
+    .brand p { font-size: 12px; color: var(--text-muted); }
+
+    .badge-offline {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      vertical-align: middle;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-mode {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      color: #cbd5e1;
+    }
+    .btn-mode:hover { color: #fff; }
+    .btn-mode.active-explore {
+      background: var(--cyan);
+      color: #020617;
+    }
+    .btn-mode.active-quiz {
+      background: var(--amber);
+      color: #020617;
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+    .btn-tool:hover {
+      border-color: rgba(34, 211, 238, 0.6);
+      color: var(--cyan);
+    }
+    .btn-sound.on { color: #34d399; }
+    .btn-sound.off { color: #94a3b8; }
+
+    /* Main layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    /* Quiz Banner */
+    .quiz-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--bg-card);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .quiz-banner.visible { display: block; }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .quiz-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    .quiz-title span {
+      font-weight: 700;
+      color: #fcd34d;
+      text-decoration: underline;
+      text-decoration-color: rgba(245, 158, 11, 0.5);
+      text-underline-offset: 4px;
+    }
+
+    .quiz-feedback {
+      margin-top: 4px;
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .quiz-feedback.ok { color: #34d399; }
+    .quiz-feedback.err { color: #fb7185; }
+
+    .scores {
+      display: flex;
+      gap: 10px;
+    }
+    .score-box {
+      min-width: 78px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .score-box .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .score-box .val {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .score-hit { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; }
+    .score-miss { background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); color: #fb7185; }
+    .score-streak { background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35); color: #22d3ee; }
+
+    .progress-track {
+      margin-top: 12px;
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22d3ee, #10b981, #f59e0b);
+      transition: width 0.3s ease;
+    }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 1024px) {
+      .workspace {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .viewport-card {
+      padding: 12px;
+    }
+
+    .viewport-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .viewport-head .hint { color: rgba(34, 211, 238, 0.9); }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      background: #060b16;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) { .canvas-wrap { height: 540px; } }
+    @media (min-width: 1024px) { .canvas-wrap { height: 600px; } }
+
+    #canvas3d {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #canvas3d:active { cursor: grabbing; }
+
+    /* Floating Tooltip */
+    .tooltip {
+      display: none;
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 340px;
+      z-index: 20;
+      background: rgba(2, 6, 23, 0.94);
+      border: 1px solid rgba(34, 211, 238, 0.65);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+    }
+    .tooltip.visible { display: block; }
+
+    .tooltip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .tag-cat {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(34, 211, 238, 0.16);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .btn-close {
+      background: transparent;
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .btn-close:hover { background: #1e293b; color: #fff; }
+    .tooltip h4 { font-size: 14px; font-weight: 700; color: #fff; }
+    .tooltip p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+
+    .viewport-foot {
+      padding: 8px 4px 0;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-card { padding: 20px; }
+    .info-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .info-code { font-size: 12px; color: #64748b; }
+    .info-card h2 { font-size: 20px; font-weight: 700; color: #fff; }
+    .info-desc { margin-top: 8px; font-size: 14px; color: #cbd5e1; }
+
+    .tip-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .tip-box.visible { display: block; }
+    .tip-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #34d399;
+      margin-bottom: 4px;
+    }
+    .tip-text { font-size: 12px; color: #d1fae5; }
+
+    .list-card { padding: 16px; }
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .list-head h3 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+    .link-quiz {
+      background: transparent;
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .link-quiz:hover { color: #fcd34d; }
+
+    .comp-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .comp-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    .comp-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      background: rgba(2, 6, 23, 0.72);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .comp-btn:hover {
+      border-color: rgba(34, 211, 238, 0.6);
+      background: #0f172a;
+      color: #fff;
+    }
+    .comp-btn.active {
+      border-color: rgba(34, 211, 238, 0.85);
+      background: rgba(34, 211, 238, 0.14);
+      color: #fff;
+    }
+    .comp-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.visible { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #0f172a;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .modal h2 { font-size: 22px; font-weight: 800; }
+    .modal p { font-size: 14px; color: #94a3b8; margin-top: 4px; }
+    .modal-scores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn-primary {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #020617;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-primary:hover { background: #67e8f9; }
+    .btn-secondary {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-secondary:hover { background: #334155; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>MSI PRO <span>B850-S EVO WIFI</span> · 3D <span class="badge-offline">100% Offline</span></h1>
+          <p>Modelo 3D autónomo sin dependencias externas · Arrastra para rotar · Pulsa un componente</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="mode-switch">
+          <button id="btnModeExplore" class="btn-mode active-explore">Explorar 3D</button>
+          <button id="btnModeQuiz" class="btn-mode">Modo Reto</button>
+        </div>
+        <button id="btnResetView" class="btn-tool" title="Restablecer cámara 3D">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Centrar vista</span>
+        </button>
+        <button id="btnSound" class="btn-tool btn-sound on" title="Activar o silenciar sonido">
+          <span id="soundBtnText">Sonido: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Quiz Banner -->
+    <div id="quizBanner" class="quiz-banner">
+      <div class="quiz-top">
+        <div>
+          <div>
+            <span class="pill-amber">Modo Reto 3D</span>
+            <span id="quizProgressText" class="mono" style="font-size:12px; color:#94a3b8; margin-left:8px;">Componente 1 / 15</span>
+          </div>
+          <h2 class="quiz-title">
+            Localiza y pulsa en el modelo 3D:
+            <span id="quizTargetName">Socket AM5</span>
+          </h2>
+          <p id="quizFeedback" class="quiz-feedback"></p>
+        </div>
+
+        <div class="scores">
+          <div class="score-box score-hit">
+            <div class="label">Aciertos</div>
+            <div id="scoreHits" class="val mono">0</div>
+          </div>
+          <div class="score-box score-miss">
+            <div class="label">Fallos</div>
+            <div id="scoreMisses" class="val mono">0</div>
+          </div>
+          <div class="score-box score-streak">
+            <div class="label">Racha</div>
+            <div id="scoreStreak" class="val mono">0</div>
+          </div>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="quizProgressBar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <section class="card viewport-card">
+        <div class="viewport-head">
+          <span class="mono">VISOR 3D NATIVO · SIN CONEXIÓN</span>
+          <span id="hoverIndicator" class="hint">Arrastra para rotar · Rueda para zoom</span>
+        </div>
+
+        <div id="canvasContainer" class="canvas-wrap">
+          <canvas id="canvas3d"></canvas>
+
+          <div id="floatingTooltip" class="tooltip">
+            <div class="tooltip-head">
+              <span id="ttCategory" class="tag-cat">Categoría</span>
+              <button id="ttClose" class="btn-close" aria-label="Cerrar resumen">&times;</button>
+            </div>
+            <h4 id="ttTitle">Nombre del componente</h4>
+            <p id="ttDesc">Resumen de su función principal.</p>
+          </div>
+        </div>
+
+        <p class="viewport-foot">
+          Este archivo incluye su propio motor 3D en Canvas 2D y todos los estilos CSS integrados. Puedes guardarlo y abrirlo sin Internet.
+        </p>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card info-card">
+          <div class="info-meta">
+            <span id="infoCategoryBadge" class="tag-cat">Información</span>
+            <span id="infoCodeBadge" class="info-code mono">B850-AM5</span>
+          </div>
+          <h2 id="infoTitle">Selecciona un componente 3D</h2>
+          <p id="infoDesc" class="info-desc">
+            Pulsa sobre cualquier pieza del modelo 3D (o elígela en la lista inferior) para resaltarla y conocer su función principal.
+          </p>
+          <div id="infoTipBox" class="tip-box">
+            <div class="tip-title">Especificación MSI PRO B850-S</div>
+            <p id="infoTip" class="tip-text"></p>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <div class="list-head">
+            <h3>Componentes (15)</h3>
+            <button id="btnStartQuizShortcut" class="link-quiz">Probar Modo Reto &rarr;</button>
+          </div>
+          <div id="componentList" class="comp-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Summary Modal -->
+  <div id="summaryModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>¡Reto 3D completado!</h2>
+      <p>Has identificado los 15 componentes en el modelo 3D.</p>
+      <div class="modal-scores">
+        <div class="score-box score-hit">
+          <div class="label">Aciertos</div>
+          <div id="finalHits" class="val mono">0</div>
+        </div>
+        <div class="score-box score-miss">
+          <div class="label">Fallos</div>
+          <div id="finalMisses" class="val mono">0</div>
+        </div>
+        <div class="score-box score-streak">
+          <div class="label">Precisión</div>
+          <div id="finalAccuracy" class="val mono">0%</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnPlayAgain" class="btn-primary">Volver a jugar</button>
+        <button id="btnBackToExplore" class="btn-secondary">Seguir explorando</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS DE LOS 15 COMPONENTES (MSI PRO B850-S EVO WIFI)
+    // =========================================================================
+    const COMPONENTS = [
+      {
+        id: 'socket', num: 1, name: 'Socket AM5 (CPU)', shortName: 'Socket AM5',
+        category: 'Procesamiento', code: 'AM5 LGA1718',
+        desc: 'Zócalo LGA 1718 donde se instala el procesador AMD Ryzen. Proporciona la conexión eléctrica y el soporte mecánico entre la CPU y la placa base.',
+        tip: 'Compatible con procesadores AMD Ryzen de las series 7000, 8000 y 9000.'
+      },
+      {
+        id: 'ram', num: 2, name: 'Zócalos de memoria DDR5 (4x DIMM)', shortName: '4x DIMM DDR5',
+        category: 'Memoria', code: 'DDR5 OC',
+        desc: 'Ranuras para módulos de memoria RAM DDR5 de alta velocidad donde se cargan el sistema operativo y los programas en ejecución.',
+        tip: 'Soporta hasta 256 GB en Dual Channel y frecuencias OC de hasta 8200+ MT/s (AMD EXPO).'
+      },
+      {
+        id: 'atx12v', num: 3, name: 'Conector ATX 12V (8+4 pines CPU_PWR)', shortName: 'ATX 12V 8+4p',
+        category: 'Alimentación', code: 'CPU_PWR',
+        desc: 'Suministra energía eléctrica dedicada de +12V exclusivamente al procesador (CPU) a través del circuito VRM.',
+        tip: 'La configuración de 8+4 pines ofrece alimentación estable incluso para procesadores Ryzen de alto consumo.'
+      },
+      {
+        id: 'atx24', num: 4, name: 'Conector ATX principal (24 pines)', shortName: 'ATX 24 pines',
+        category: 'Alimentación', code: 'ATX_PWR1',
+        desc: 'Conector de alimentación principal de la placa base. Recibe los voltajes (+3.3V, +5V y +12V) desde la fuente de alimentación.',
+        tip: 'Asegúrate de presionar el conector hasta que la pestaña lateral haga clic.'
+      },
+      {
+        id: 'cpu_fan', num: 5, name: 'Conector ventilador CPU (CPU_FAN1)', shortName: 'CPU_FAN1',
+        category: 'Refrigeración', code: '4-pin PWM',
+        desc: 'Conector de 4 pines situado cerca del socket para alimentar y regular el ventilador del disipador del procesador.',
+        tip: 'Regula automáticamente las RPM según la temperatura de la CPU mediante señal PWM.'
+      },
+      {
+        id: 'm2_1', num: 6, name: 'Conector M.2_1 PCIe 5.0 x4 (Shield Frozr)', shortName: 'M.2_1 Gen5',
+        category: 'Almacenamiento', code: 'M.2_1 Gen5x4',
+        desc: 'Ranura principal para unidades SSD NVMe ultrarrápidas conectada directamente a la CPU, refrigerada por el disipador térmico Shield Frozr.',
+        tip: 'Ofrece el máximo ancho de banda PCIe 5.0 x4 (hasta 128 Gbps teóricos).'
+      },
+      {
+        id: 'pcie_x16', num: 7, name: 'Ranura PCIe 5.0 x16 (Tarjeta gráfica)', shortName: 'PCIe 5.0 x16',
+        category: 'Expansión', code: 'Steel Armor',
+        desc: 'La ranura de expansión principal, conectada directamente a la CPU para ofrecer el máximo ancho de banda a la tarjeta gráfica.',
+        tip: 'Cuenta con refuerzo metálico Steel Armor para soportar tarjetas gráficas pesadas sin deformarse.'
+      },
+      {
+        id: 'pcie_short', num: 8, name: 'Ranuras PCIe 4.0 x4 / 3.0 x1 (Expansión)', shortName: 'PCIe x4 / x1',
+        category: 'Expansión', code: 'PCIe 4.0/3.0',
+        desc: 'Ranuras secundarias para tarjetas adicionales como capturadoras de vídeo, controladoras USB, tarjetas de sonido o red.',
+        tip: 'La combinación PCIe 4.0 x4 y PCIe 3.0 x1 ofrece gran flexibilidad de ampliación.'
+      },
+      {
+        id: 'm2_23', num: 9, name: 'Ranuras M.2_2 y M.2_3 PCIe 4.0 x4', shortName: 'M.2_2 y M.2_3',
+        category: 'Almacenamiento', code: 'M.2 Gen4x4',
+        desc: 'Ranuras secundarias para ampliar el almacenamiento con discos SSD NVMe adicionales de alta velocidad.',
+        tip: 'Velocidad PCIe 4.0 x4 (hasta 64 Gbps) ideales para juegos, proyectos y copias de seguridad.'
+      },
+      {
+        id: 'cmos', num: 10, name: 'Pila CMOS (CR2032)', shortName: 'Pila CR2032',
+        category: 'Sistema', code: 'CMOS 3V',
+        desc: 'Batería de litio de 3V que mantiene la hora, fecha y los ajustes de la BIOS cuando el equipo está desconectado de la corriente.',
+        tip: 'Si se agota tras varios años, el reloj del PC se reinicia al apagarlo.'
+      },
+      {
+        id: 'bios', num: 11, name: 'Chipset AMD B850 / BIOS', shortName: 'B850 / BIOS',
+        category: 'Firmware / Chipset', code: 'AMD B850',
+        desc: 'El chipset AMD B850 coordina la comunicación de puertos USB, SATA, M.2 y PCIe; la memoria BIOS/UEFI gestiona el arranque (POST).',
+        tip: 'Permite overclocking de memoria EXPO y gestión avanzada desde MSI Click BIOS.'
+      },
+      {
+        id: 'sata', num: 12, name: 'Puertos SATA III (4x SATA RAID)', shortName: '4x SATA III',
+        category: 'Almacenamiento', code: 'SATA 6Gbps',
+        desc: 'Conectores laterales para discos duros mecánicos (HDD) o SSD de 2.5" mediante cable SATA.',
+        tip: 'Velocidad de hasta 6 Gbps por puerto con soporte de RAID 0, RAID 1 y RAID 10.'
+      },
+      {
+        id: 'jaud1', num: 13, name: 'Cabecera de audio (JAUD1 Realtek ALC897)', shortName: 'JAUD1 Audio',
+        category: 'Audio', code: 'ALC897',
+        desc: 'Conector interno que enlaza los puertos de auriculares y micrófono del panel frontal de la caja con el chip de sonido de la placa.',
+        tip: 'Gestionado por el códec Realtek ALC897 de 7.1 canales aislado para reducir interferencias.'
+      },
+      {
+        id: 'usb_header', num: 14, name: 'Cabeceras USB (USB 2.0 / 3.2 Gen 1 / Type-C)', shortName: 'Cabeceras USB',
+        category: 'Conectividad', code: 'JUSB',
+        desc: 'Pines internos que enlazan los puertos USB Type-C frontal, USB 3.2 Gen 1 y USB 2.0 del panel frontal de la caja con la placa base.',
+        tip: 'Alinea siempre la muesca o pin faltante (llave) antes de presionar el conector.'
+      },
+      {
+        id: 'jfp_sysfan', num: 15, name: 'Cabecera panel frontal (JFP1) y SYS_FAN', shortName: 'JFP1 y SYS_FAN',
+        category: 'Panel Frontal / Refrig.', code: 'JFP1 / PWM',
+        desc: 'JFP1 conecta los botones de encendido/reinicio y LEDs del chasis; SYS_FAN alimenta y regula los ventiladores de caja.',
+        tip: 'Permite encender el equipo desde la torre y crear curvas de ventilación silenciosas en BIOS.'
+      }
+    ];
+    const COMPONENT_MAP = Object.fromEntries(COMPONENTS.map(c => [c.id, c]));
+
+    // =========================================================================
+    // 2. AUDIO SINTETIZADO (Web Audio API - Offline)
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, startTime, duration, type = 'sine', gainVal = 0.14) {
+      if (!soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(gainVal, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playSuccessSound() {
+      if (!soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      playTone(523.25, now, 0.16, 'triangle', 0.14);
+      playTone(659.25, now + 0.07, 0.18, 'triangle', 0.14);
+      playTone(783.99, now + 0.14, 0.28, 'sine', 0.16);
+    }
+
+    function playErrorSound() {
+      if (!soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      playTone(220, now, 0.16, 'sawtooth', 0.08);
+      playTone(165, now + 0.11, 0.24, 'sawtooth', 0.09);
+    }
+
+    function playVictorySound() {
+      if (!soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+        playTone(n, now + idx * 0.11, 0.35, 'triangle', 0.14);
+      });
+    }
+
+    // =========================================================================
+    // 3. MOTOR 3D NATIVO (Canvas 2D sin librerías externas)
+    // =========================================================================
+    const container = document.getElementById('canvasContainer');
+    const canvas = document.getElementById('canvas3d');
+    const ctx = canvas.getContext('2d');
+
+    // Cámara orbital
+    let camTheta = 0.42;
+    let camPhi = 0.78;
+    let camRadius = 18.5;
+    let isDragging = false;
+    let dragMoved = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    // Lista de bloques 3D (x, y, z = centro; w, h, d = dimensiones)
+    const boxes = [];
+    function addBox(x, y, z, w, h, d, rgb, componentId = null) {
+      const hw = w / 2, hh = h / 2, hd = d / 2;
+      const vertices = [
+        [x - hw, y - hh, z - hd],
+        [x + hw, y - hh, z - hd],
+        [x + hw, y + hh, z - hd],
+        [x - hw, y + hh, z - hd],
+        [x - hw, y - hh, z + hd],
+        [x + hw, y - hh, z + hd],
+        [x + hw, y + hh, z + hd],
+        [x - hw, y + hh, z + hd]
+      ];
+      // 6 caras (indices en sentido antihorario vistos desde fuera)
+      const faces = [
+        { idx: [0, 3, 2, 1], normal: [0, 0, -1] }, // Back
+        { idx: [4, 5, 6, 7], normal: [0, 0, 1] },  // Front
+        { idx: [0, 1, 5, 4], normal: [0, -1, 0] }, // Bottom
+        { idx: [3, 7, 6, 2], normal: [0, 1, 0] },  // Top
+        { idx: [0, 4, 7, 3], normal: [-1, 0, 0] }, // Left
+        { idx: [1, 2, 6, 5], normal: [1, 0, 0] }   // Right
+      ];
+      boxes.push({ vertices, faces, rgb, componentId });
+    }
+
+    // Placa base PCB + disipadores VRM (decorativos)
+    addBox(0, 0, 0, 9.6, 0.24, 12.2, [17, 24, 39], null);
+    addBox(-4.0, 0.65, -3.4, 1.4, 1.1, 4.4, [51, 65, 85], null);
+    addBox(-1.1, 0.5, -5.2, 3.8, 0.75, 0.9, [51, 65, 85], null);
+
+    // 1. Socket AM5
+    addBox(-0.6, 0.26, -3.0, 2.3, 0.28, 2.3, [148, 163, 184], 'socket');
+    addBox(-0.6, 0.28, -3.0, 1.8, 0.32, 1.8, [217, 119, 6], 'socket');
+    // 2. RAM DDR5 (4x DIMM)
+    for (let i = 0; i < 4; i++) {
+      addBox(1.85 + i * 0.48, 0.33, -2.9, 0.24, 0.42, 4.6, i % 2 === 0 ? [30, 41, 59] : [51, 65, 85], 'ram');
+    }
+    // 3. ATX 12V (8+4 pin)
+    addBox(-2.2, 0.34, -5.6, 1.1, 0.45, 0.55, [31, 41, 55], 'atx12v');
+    addBox(-1.25, 0.34, -5.6, 0.55, 0.45, 0.55, [55, 65, 81], 'atx12v');
+    // 4. ATX 24 pin
+    addBox(4.15, 0.37, -2.4, 0.55, 0.5, 2.7, [31, 41, 55], 'atx24');
+    // 5. CPU_FAN1
+    addBox(1.3, 0.26, -5.4, 0.85, 0.28, 0.32, [71, 85, 105], 'cpu_fan');
+    // 6. M.2_1 PCIe 5.0 (Shield Frozr)
+    addBox(-1.0, 0.29, -0.5, 3.9, 0.34, 0.9, [71, 85, 105], 'm2_1');
+    // 7. PCIe 5.0 x16
+    addBox(-1.4, 0.31, 0.8, 4.4, 0.38, 0.42, [203, 213, 225], 'pcie_x16');
+    // 8. PCIe 4.0 x4 / 3.0 x1
+    addBox(-2.5, 0.28, 2.8, 2.2, 0.32, 0.35, [51, 65, 85], 'pcie_short');
+    addBox(-2.95, 0.28, 3.7, 1.3, 0.32, 0.32, [71, 85, 105], 'pcie_short');
+    // 9. M.2_2 y M.2_3
+    addBox(-1.2, 0.25, 1.8, 3.2, 0.26, 0.72, [51, 65, 85], 'm2_23');
+    // 10. Pila CMOS CR2032
+    addBox(1.0, 0.24, 1.8, 1.0, 0.22, 1.0, [226, 232, 240], 'cmos');
+    // 11. Chipset AMD B850 / BIOS
+    addBox(2.5, 0.36, 2.4, 2.1, 0.48, 2.2, [30, 41, 59], 'bios');
+    // 12. 4x SATA III
+    addBox(4.15, 0.39, 3.0, 0.7, 0.55, 2.0, [51, 65, 85], 'sata');
+    // 13. JAUD1 Audio
+    addBox(-3.6, 0.27, 5.4, 1.1, 0.3, 0.45, [15, 23, 42], 'jaud1');
+    // 14. Cabeceras USB
+    addBox(-1.1, 0.29, 5.4, 2.2, 0.34, 0.45, [30, 41, 59], 'usb_header');
+    // 15. JFP1 y SYS_FAN
+    addBox(2.1, 0.28, 5.4, 2.4, 0.32, 0.45, [71, 85, 105], 'jfp_sysfan');
+
+    // Estado de resaltado
+    let highlightedId = null;
+    let highlightColor = null; // [r, g, b]
+    let hoveredId = null;
+
+    // Luz direccional normalizada
+    const lightDir = normalize([0.55, 0.78, 0.42]);
+
+    function normalize(v) {
+      const len = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0] / len, v[1] / len, v[2] / len];
+    }
+
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function cross(a, b) {
+      return [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0]
+      ];
+    }
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+    let renderedPolys = [];
+
+    function resizeCanvas() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderScene();
+    }
+
+    function projectPoint(p, camPos, right, up, forward, w, h, fovScale) {
+      const rel = sub(p, camPos);
+      const cx = dot(rel, right);
+      const cy = dot(rel, up);
+      const cz = dot(rel, forward);
+      if (cz <= 0.1) return null;
+      const sx = w / 2 + (cx / cz) * fovScale;
+      const sy = h / 2 - (cy / cz) * fovScale;
+      return { x: sx, y: sy, z: cz };
+    }
+
+    function renderScene() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      // Fondo
+      ctx.fillStyle = '#060b16';
+      ctx.fillRect(0, 0, w, h);
+
+      // Vectores de cámara
+      const camPos = [
+        camRadius * Math.sin(camPhi) * Math.sin(camTheta),
+        camRadius * Math.cos(camPhi),
+        camRadius * Math.sin(camPhi) * Math.cos(camTheta)
+      ];
+      const target = [0, 0.2, 0];
+      const forward = normalize(sub(target, camPos));
+      const worldUp = [0, 1, 0];
+      const right = normalize(cross(forward, worldUp));
+      const up = cross(right, forward);
+      const fovScale = Math.min(w, h) * 1.15;
+
+      // Cuadrícula sutil en y = -0.35
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.55)';
+      ctx.lineWidth = 1;
+      for (let i = -8; i <= 8; i += 2) {
+        const a1 = projectPoint([i, -0.35, -8], camPos, right, up, forward, w, h, fovScale);
+        const a2 = projectPoint([i, -0.35, 8], camPos, right, up, forward, w, h, fovScale);
+        if (a1 && a2) {
+          ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y); ctx.stroke();
+        }
+        const b1 = projectPoint([-8, -0.35, i], camPos, right, up, forward, w, h, fovScale);
+        const b2 = projectPoint([8, -0.35, i], camPos, right, up, forward, w, h, fovScale);
+        if (b1 && b2) {
+          ctx.beginPath(); ctx.moveTo(b1.x, b1.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
+        }
+      }
+
+      // Recolectar caras visibles
+      const polys = [];
+      for (const box of boxes) {
+        const projVerts = box.vertices.map(v => projectPoint(v, camPos, right, up, forward, w, h, fovScale));
+        if (projVerts.some(v => !v)) continue;
+
+        for (const face of box.faces) {
+          const pts = face.idx.map(i => projVerts[i]);
+          // Back-face culling en pantalla
+          const area = (pts[1].x - pts[0].x) * (pts[2].y - pts[0].y) - (pts[2].x - pts[0].x) * (pts[1].y - pts[0].y);
+          if (area >= 0) continue;
+
+          const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) / 4;
+          const diff = Math.max(0, dot(face.normal, lightDir));
+          const intensity = 0.42 + diff * 0.62;
+
+          let r = box.rgb[0] * intensity;
+          let g = box.rgb[1] * intensity;
+          let b = box.rgb[2] * intensity;
+
+          if (box.componentId && box.componentId === highlightedId && highlightColor) {
+            r = r * 0.45 + highlightColor[0] * 0.55;
+            g = g * 0.45 + highlightColor[1] * 0.55;
+            b = b * 0.45 + highlightColor[2] * 0.55;
+          } else if (box.componentId && box.componentId === hoveredId && mode === 'explore') {
+            r = Math.min(255, r + 26);
+            g = Math.min(255, g + 34);
+            b = Math.min(255, b + 40);
+          }
+
+          polys.push({
+            pts,
+            z: avgZ,
+            fill: `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`,
+            stroke: box.componentId === highlightedId ? 'rgba(255,255,255,0.6)' : 'rgba(148,163,184,0.22)',
+            componentId: box.componentId
+          });
+        }
+      }
+
+      // Painter's algorithm (dibujar de más lejos a más cerca)
+      polys.sort((a, b) => b.z - a.z);
+      renderedPolys = polys;
+
+      for (const poly of polys) {
+        ctx.beginPath();
+        ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
+        for (let i = 1; i < poly.pts.length; i++) ctx.lineTo(poly.pts[i].x, poly.pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = poly.fill;
+        ctx.fill();
+        ctx.strokeStyle = poly.stroke;
+        ctx.lineWidth = poly.componentId && poly.componentId === highlightedId ? 1.4 : 0.7;
+        ctx.stroke();
+      }
+    }
+
+    // Detección de clic / hover en polígonos 2D (orden inverso: de delante hacia atrás)
+    function pointInPoly(px, py, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i].x, yi = pts[i].y;
+        const xj = pts[j].x, yj = pts[j].y;
+        const intersect = ((yi > py) !== (yj > py)) &&
+          (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-9) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function getHitComponentId(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      for (let i = renderedPolys.length - 1; i >= 0; i--) {
+        const poly = renderedPolys[i];
+        if (poly.componentId && pointInPoly(px, py, poly.pts)) {
+          return poly.componentId;
+        }
+      }
+      return null;
+    }
+
+    // Controles de ratón / táctil
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragMoved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (isDragging) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+        camTheta -= dx * 0.008;
+        camPhi = Math.max(0.22, Math.min(1.42, camPhi - dy * 0.008));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        renderScene();
+      } else {
+        const id = getHitComponentId(e.clientX, e.clientY);
+        if (id !== hoveredId) {
+          hoveredId = id;
+          renderScene();
+        }
+        if (id && mode === 'explore') {
+          hoverIndicator.textContent = `Pieza: ${COMPONENT_MAP[id].shortName}`;
+          canvas.style.cursor = 'pointer';
+        } else {
+          hoverIndicator.textContent = 'Arrastra para rotar · Rueda para zoom';
+          canvas.style.cursor = 'grab';
+        }
+      }
+    });
+
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      camRadius = Math.max(9.5, Math.min(28, camRadius + e.deltaY * 0.012));
+      renderScene();
+    }, { passive: false });
+
+    canvas.addEventListener('click', (e) => {
+      if (dragMoved) return;
+      const clickedId = getHitComponentId(e.clientX, e.clientY);
+      if (!clickedId) return;
+      ensureAudioContext();
+      if (mode === 'explore') {
+        selectComponent(clickedId, true);
+      } else {
+        handleQuizClick(clickedId);
+      }
+    });
+
+    // =========================================================================
+    // 4. LÓGICA DE INTERFAZ Y MODO RETO
+    // =========================================================================
+    let mode = 'explore';
+    let quizQueue = [];
+    let quizIndex = 0;
+    let hits = 0;
+    let misses = 0;
+    let streak = 0;
+    let isTransitioning = false;
+
+    const floatingTooltip = document.getElementById('floatingTooltip');
+    const ttCategory = document.getElementById('ttCategory');
+    const ttTitle = document.getElementById('ttTitle');
+    const ttDesc = document.getElementById('ttDesc');
+    const infoCategoryBadge = document.getElementById('infoCategoryBadge');
+    const infoCodeBadge = document.getElementById('infoCodeBadge');
+    const infoTitle = document.getElementById('infoTitle');
+    const infoDesc = document.getElementById('infoDesc');
+    const infoTipBox = document.getElementById('infoTipBox');
+    const infoTip = document.getElementById('infoTip');
+    const componentListEl = document.getElementById('componentList');
+    const hoverIndicator = document.getElementById('hoverIndicator');
+
+    const btnModeExplore = document.getElementById('btnModeExplore');
+    const btnModeQuiz = document.getElementById('btnModeQuiz');
+    const quizBanner = document.getElementById('quizBanner');
+    const quizTargetName = document.getElementById('quizTargetName');
+    const quizProgressText = document.getElementById('quizProgressText');
+    const quizProgressBar = document.getElementById('quizProgressBar');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const scoreHits = document.getElementById('scoreHits');
+    const scoreMisses = document.getElementById('scoreMisses');
+    const scoreStreak = document.getElementById('scoreStreak');
+    const summaryModal = document.getElementById('summaryModal');
+
+    function updateInfoPanel(comp) {
+      if (!comp) return;
+      infoCategoryBadge.textContent = comp.category;
+      infoCodeBadge.textContent = comp.code;
+      infoTitle.textContent = `${comp.num}. ${comp.name}`;
+      infoDesc.textContent = comp.desc;
+      infoTip.textContent = comp.tip;
+      infoTipBox.classList.add('visible');
+    }
+
+    function showTooltip(comp) {
+      ttCategory.textContent = comp.category;
+      ttTitle.textContent = `${comp.num}. ${comp.name}`;
+      ttDesc.textContent = comp.desc;
+      floatingTooltip.classList.add('visible');
+    }
+
+    function selectComponent(id, openTooltip = true) {
+      const comp = COMPONENT_MAP[id];
+      if (!comp) return;
+      highlightedId = id;
+      highlightColor = [34, 211, 238];
+      updateInfoPanel(comp);
+      if (openTooltip) showTooltip(comp);
+      renderScene();
+
+      document.querySelectorAll('#componentList button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === id);
+      });
+    }
+
+    function renderComponentList() {
+      componentListEl.innerHTML = '';
+      COMPONENTS.forEach(comp => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.id = comp.id;
+        btn.className = 'comp-btn';
+        btn.innerHTML = `<span class="comp-num mono">${comp.num}</span><span>${comp.shortName}</span>`;
+        btn.addEventListener('click', () => {
+          if (mode === 'explore') selectComponent(comp.id, true);
+        });
+        componentListEl.appendChild(btn);
+      });
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      summaryModal.classList.remove('visible');
+      floatingTooltip.classList.remove('visible');
+      highlightedId = null;
+      highlightColor = null;
+
+      if (mode === 'explore') {
+        btnModeExplore.className = 'btn-mode active-explore';
+        btnModeQuiz.className = 'btn-mode';
+        quizBanner.classList.remove('visible');
+      } else {
+        btnModeQuiz.className = 'btn-mode active-quiz';
+        btnModeExplore.className = 'btn-mode';
+        quizBanner.classList.add('visible');
+        startQuiz();
+      }
+      renderScene();
+    }
+
+    function startQuiz() {
+      quizQueue = shuffle(COMPONENTS.map(c => c.id));
+      quizIndex = 0; hits = 0; misses = 0; streak = 0; isTransitioning = false;
+      updateScoreboard();
+      showQuestion();
+    }
+
+    function updateScoreboard() {
+      scoreHits.textContent = hits;
+      scoreMisses.textContent = misses;
+      scoreStreak.textContent = streak;
+      quizProgressText.textContent = `Componente ${Math.min(quizIndex + 1, COMPONENTS.length)} / ${COMPONENTS.length}`;
+      quizProgressBar.style.width = `${(quizIndex / COMPONENTS.length) * 100}%`;
+    }
+
+    function showQuestion() {
+      highlightedId = null;
+      highlightColor = null;
+      const comp = COMPONENT_MAP[quizQueue[quizIndex]];
+      quizTargetName.textContent = comp.name;
+      quizFeedback.textContent = 'Gira el modelo 3D si lo necesitas y pulsa la pieza correcta.';
+      quizFeedback.className = 'quiz-feedback';
+      updateScoreboard();
+      renderScene();
+    }
+
+    function handleQuizClick(clickedId) {
+      if (isTransitioning) return;
+      const targetId = quizQueue[quizIndex];
+      const targetComp = COMPONENT_MAP[targetId];
+
+      if (clickedId === targetId) {
+        isTransitioning = true;
+        playSuccessSound();
+        highlightedId = clickedId;
+        highlightColor = [16, 185, 129];
+        hits += 1; streak += 1;
+        quizFeedback.textContent = `¡Correcto! Has localizado: ${targetComp.name}.`;
+        quizFeedback.className = 'quiz-feedback ok';
+        updateInfoPanel(targetComp);
+        quizIndex += 1;
+        updateScoreboard();
+        renderScene();
+
+        setTimeout(() => {
+          isTransitioning = false;
+          if (quizIndex >= quizQueue.length) finishQuiz();
+          else showQuestion();
+        }, 1100);
+      } else {
+        playErrorSound();
+        highlightedId = clickedId;
+        highlightColor = [244, 63, 94];
+        renderScene();
+        setTimeout(() => {
+          highlightedId = null;
+          highlightColor = null;
+          renderScene();
+        }, 500);
+        misses += 1; streak = 0;
+        updateScoreboard();
+        quizFeedback.textContent = `Incorrecto (pulsaste: ${COMPONENT_MAP[clickedId].name}). ¡Inténtalo de nuevo!`;
+        quizFeedback.className = 'quiz-feedback err';
+      }
+    }
+
+    function finishQuiz() {
+      playVictorySound();
+      quizProgressBar.style.width = '100%';
+      const total = hits + misses;
+      document.getElementById('finalHits').textContent = hits;
+      document.getElementById('finalMisses').textContent = misses;
+      document.getElementById('finalAccuracy').textContent = `${total > 0 ? Math.round((hits / total) * 100) : 100}%`;
+      summaryModal.classList.add('visible');
+    }
+
+    // Eventos UI
+    document.getElementById('ttClose').addEventListener('click', () => floatingTooltip.classList.remove('visible'));
+    btnModeExplore.addEventListener('click', () => setMode('explore'));
+    btnModeQuiz.addEventListener('click', () => setMode('quiz'));
+    document.getElementById('btnStartQuizShortcut').addEventListener('click', () => setMode('quiz'));
+    document.getElementById('btnResetView').addEventListener('click', () => {
+      camTheta = 0.42; camPhi = 0.78; camRadius = 18.5;
+      renderScene();
+    });
+    document.getElementById('btnPlayAgain').addEventListener('click', () => setMode('quiz'));
+    document.getElementById('btnBackToExplore').addEventListener('click', () => setMode('explore'));
+    document.getElementById('btnSound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btnSound');
+      btn.classList.toggle('on', soundEnabled);
+      btn.classList.toggle('off', !soundEnabled);
+      document.getElementById('soundBtnText').textContent = soundEnabled ? 'Sonido: ON' : 'Sonido: OFF';
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      renderComponentList();
+      selectComponent('socket', false);
+      resizeCanvas();
+    };
+  </script>
+</body>
+</html>
